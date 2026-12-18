@@ -39,7 +39,7 @@ textarea{width:100%;min-height:163px;resize:vertical;padding:9px 10px;line-heigh
 .sound-large{display:flex;gap:7px;align-items:center;justify-content:center;width:75px;height:75px;border-radius:22px;background:var(--mint);color:var(--action)}.sound-large i{width:5px;height:24px}.sound-large i:nth-child(2){height:36px}.sound-large i:nth-child(3){height:46px}.sound-large i:nth-child(4){height:30px}.sound-large i:nth-child(5){height:18px}
 .timer{font-size:clamp(32px,6vw,84px);font-variant-numeric:tabular-nums;font-weight:760;color:var(--green);line-height:1.05}.empty{font-size:clamp(26px,4vw,46px)}
 body.project header,body.project .modes,body.project .book-panel,body.project .settings,body.project .shortcuts{display:none}body.project main{padding:0;max-width:none}body.project .grid{display:block}body.project .player{border:0;border-radius:0;min-height:100vh;display:flex;flex-direction:column}body.project .stage{flex:1;padding:23px clamp(18px,4vw,60px);border-radius:0}body.project .word{font-size:clamp(49px,11vw,175px)}body.project .sentence{font-size:clamp(30px,5.6vw,100px)}body.project .list li{font-size:clamp(19px,2.65vw,42px)}
-body.quiz .word-bank{display:none}header,.modes{position:relative;z-index:50}body.quiz.show-words .word-bank{display:block;position:fixed;z-index:40;left:12px;right:12px;top:78px;bottom:12px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,44,37,.2);padding:16px 18px 22px;overflow:auto}body.quiz.show-words .pick-list{max-height:none}body.quiz.show-words .pick-head,body.quiz.show-words .pick-row{grid-template-columns:3.2em 3.2em minmax(0,1fr);padding:12px 10px;font-size:20px}body.quiz.show-words .pick-row input{width:28px;height:28px;accent-color:var(--action)}body.quiz.show-words .pick-tools button,#startFromList{min-height:44px;font-size:16px}#startFromList{display:none}body.quiz.show-words #startFromList{display:inline-flex}body.quiz.show-words .word-bank textarea,body.quiz.show-words #format,body.quiz.show-words .apply-row{display:none}body.project .word-bank{display:none!important}
+body.quiz .word-bank{display:none}header,.modes,.book-panel{position:relative;z-index:50}body.show-words .book-panel,body.show-words .modes{background:var(--paper,#f4f7f4)}body.show-words .word-bank{display:block;position:fixed;z-index:40;left:12px;right:12px;top:var(--word-top,240px);bottom:12px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,44,37,.2);padding:16px 18px 22px;overflow:auto}body.show-words .pick-list{max-height:none}body.show-words .pick-head,body.show-words .pick-row{grid-template-columns:3.2em 3.2em minmax(0,1fr);padding:12px 10px;font-size:20px}body.show-words .pick-row input{width:28px;height:28px;accent-color:var(--action)}body.show-words .pick-tools button,#startFromList{min-height:44px;font-size:16px}#startFromList{display:none}body.show-words #startFromList{display:inline-flex}body.show-words .word-bank textarea,body.show-words #format,body.show-words .apply-row{display:none}body.project .word-bank{display:none!important}
 @media(max-width:900px){.top,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.word{font-size:clamp(40px,11vw,105px)}.sentence{font-size:clamp(28px,6vw,62px)}.shortcuts{display:none}}
 @media(max-width:470px){.top{padding-block:12px}main{padding-top:14px}.modes{margin-bottom:14px;flex-wrap:wrap}.mode-tabs button{padding-inline:11px}.stage{padding-inline:14px}.transport{padding-inline:8px}.controls{gap:4px}.controls button{padding-inline:8px;font-size:14px}.list{grid-template-columns:1fr}.list li{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -57,7 +57,7 @@ body.quiz .word-bank{display:none}header,.modes{position:relative;z-index:50}bod
 <label for="bookGrade">年级<select id="bookGrade"><option value="7">七年级</option><option value="8">八年级</option><option value="9">九年级</option></select></label>
 <label for="bookTerm">分册<select id="bookTerm"><option value="a">上册</option><option value="b">下册</option></select></label>
 <label class="book-unit" for="bookUnit">单元<select id="bookUnit"></select></label>
-<div class="book-actions"><button id="loadBookBasics" type="button">基础词表</button></div>
+<div class="book-actions"><button id="loadBookBasics" type="button" aria-pressed="false">打开单词表</button></div>
 </div>
 <div class="book-notes">
 <span id="bookEdition"></span>
@@ -71,7 +71,7 @@ body.quiz .word-bank{display:none}header,.modes{position:relative;z-index:50}bod
 <li>8 分钟看词释义，带读重点单词和词组。</li>
 <li>12 分钟练单句，先听一遍，再齐读一遍。</li>
 <li>12 分钟逐句跟读短文，再连起来读，互读或复述。</li>
-<li>8 分钟回读难词难句，或切到基础词表做听写。</li>
+<li>8 分钟回读难词难句，或打开单词表勾选后听写。</li>
 </ol>
 </details>
 </section>
@@ -112,10 +112,9 @@ body.quiz .word-bank{display:none}header,.modes{position:relative;z-index:50}bod
 <button type="button" id="pickZhAll">中文全选</button>
 <button type="button" id="pickZhWords">中文只留单词</button>
 <button type="button" id="pickZhNone">中文清空</button>
-</div>
-<p class="help pick-note">左列勾选后，英文听写整词报英文。右列勾选后，中文听写整句报中文。点「开始听写」后词表会收起，避免投屏给学生看到。</p>
 <button id="startFromList" class="primary" type="button">开始听写</button>
-<button id="hideWords" type="button">收起词表</button>
+</div>
+<p class="help pick-note">左列勾英文听写，右列勾中文听写。勾好后点「开始听写」，词表会自己收起。</p>
 <div id="pickList" class="pick-list"></div>
 </div>
 <div class="fields">
@@ -123,7 +122,7 @@ body.quiz .word-bank{display:none}header,.modes{position:relative;z-index:50}bod
 <label>听写留白<select id="writeWait"><option value="5">5 秒</option><option value="10">10 秒</option><option value="15" selected>15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></label>
 <label>听写遍数<select id="repeat"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3" selected>3 遍</option></select></label>
 <label>语速<select id="rate"><option value=".7">慢速</option><option value=".85" selected>适中</option><option value="1">正常</option></select></label>
-<p class="help">英语按整词英式读音，中文听写按整句中文。要改勾选时，点模式栏右侧的「显示词表」。</p>
+<p class="help">英语按整词英式读音，中文听写按整句中文。要改勾选时，点「打开单词表」。</p>
 <div class="voice-row"><button id="testVoice" type="button">试听英语</button><button id="testZhVoice" type="button">试听中文</button></div>
 </div>
 <div class="under"><button class="ghost" id="download" type="button">下载单文件版</button></div>
@@ -5633,6 +5632,19 @@ function stop() {
     synth?.cancel();
   }
 }
+function setWordList(open) {
+  document.body.classList.toggle('show-words', open);
+  if (open) {
+    const bottom = document.querySelector('.modes').getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--word-top', Math.max(12, Math.round(bottom + 8)) + 'px');
+  }
+  const basics = byId('loadBookBasics');
+  basics.textContent = open ? '收起单词表' : '打开单词表';
+  basics.setAttribute('aria-pressed', String(open));
+  const toggle = byId('wordToggle');
+  toggle.textContent = open ? '收起词表' : '显示词表';
+  toggle.setAttribute('aria-pressed', String(open));
+}
 function changeMode(next) {
   stop();
   mode = next;
@@ -5641,11 +5653,8 @@ function changeMode(next) {
   suspended = completed = false;
   const quiz = next === 'dictate' || next === 'recall' || next === 'enAnswers' || next === 'zhAnswers';
   document.body.classList.toggle('quiz', quiz);
-  document.body.classList.remove('show-words');
-  const toggle = byId('wordToggle');
-  toggle.hidden = !quiz;
-  toggle.textContent = '显示词表';
-  toggle.setAttribute('aria-pressed', 'false');
+  byId('wordToggle').hidden = !quiz;
+  setWordList(false);
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   render();
 }
@@ -5673,12 +5682,7 @@ async function start(advance = true) {
   if (completed) index = 0;
   playing = true;
   suspended = completed = false;
-  document.body.classList.remove('show-words');
-  const wordToggle = byId('wordToggle');
-  if (wordToggle && !wordToggle.hidden) {
-    wordToggle.textContent = '显示词表';
-    wordToggle.setAttribute('aria-pressed', 'false');
-  }
+  setWordList(false);
   try {
     do {
       render();
@@ -5786,10 +5790,7 @@ function loadFollow() {
 bookGrade.addEventListener('change', () => { renderVolume(); loadFollow(); });
 bookTerm.addEventListener('change', () => { renderVolume(); loadFollow(); });
 bookUnit.addEventListener('change', loadFollow);
-byId('loadBookBasics').addEventListener('click', () => {
-  source.value = selectedPracticeText(false);
-  applySource();
-});
+byId('loadBookBasics').addEventListener('click', () => setWordList(!document.body.classList.contains('show-words')));
 byId('apply').addEventListener('click',applySource);
 byId('pickEnAll').addEventListener('click', () => setPick('en','all'));
 byId('pickEnWords').addEventListener('click', () => setPick('en','words'));
@@ -5800,26 +5801,11 @@ byId('pickZhNone').addEventListener('click', () => setPick('zh','none'));
 modes.forEach(button => button.addEventListener('click', () => {
   if (source.value === appliedSource || applySource()) changeMode(button.dataset.mode);
 }));
-byId('wordToggle').addEventListener('click', () => {
-  const on = !document.body.classList.contains('show-words');
-  document.body.classList.toggle('show-words', on);
-  const toggle = byId('wordToggle');
-  toggle.textContent = on ? '收起词表' : '显示词表';
-  toggle.setAttribute('aria-pressed', String(on));
-});
+byId('wordToggle').addEventListener('click', () => setWordList(!document.body.classList.contains('show-words')));
 byId('startFromList').addEventListener('click', () => {
   if (!['dictate','recall'].includes(mode)) changeMode(mode === 'recall' ? 'recall' : 'dictate');
-  document.body.classList.remove('show-words');
-  const toggle = byId('wordToggle');
-  toggle.textContent = '显示词表';
-  toggle.setAttribute('aria-pressed','false');
+  setWordList(false);
   start();
-});
-byId('hideWords').addEventListener('click', () => {
-  document.body.classList.remove('show-words');
-  const toggle = byId('wordToggle');
-  toggle.textContent = '显示词表';
-  toggle.setAttribute('aria-pressed','false');
 });
 byId('project').addEventListener('click',() => project(true));
 byId('exit').addEventListener('click',() => project(false));
