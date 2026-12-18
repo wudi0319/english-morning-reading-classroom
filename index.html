@@ -39,7 +39,7 @@ textarea{width:100%;min-height:163px;resize:vertical;padding:9px 10px;line-heigh
 .sound-large{display:flex;gap:7px;align-items:center;justify-content:center;width:75px;height:75px;border-radius:22px;background:var(--mint);color:var(--action)}.sound-large i{width:5px;height:24px}.sound-large i:nth-child(2){height:36px}.sound-large i:nth-child(3){height:46px}.sound-large i:nth-child(4){height:30px}.sound-large i:nth-child(5){height:18px}
 .timer{font-size:clamp(32px,6vw,84px);font-variant-numeric:tabular-nums;font-weight:760;color:var(--green);line-height:1.05}.empty{font-size:clamp(26px,4vw,46px)}
 body.project header,body.project .modes,body.project .book-panel,body.project .settings,body.project .shortcuts{display:none}body.project main{padding:0;max-width:none}body.project .grid{display:block}body.project .player{border:0;border-radius:0;min-height:100vh;display:flex;flex-direction:column}body.project .stage{flex:1;padding:23px clamp(18px,4vw,60px);border-radius:0}body.project .word{font-size:clamp(49px,11vw,175px)}body.project .sentence{font-size:clamp(30px,5.6vw,100px)}body.project .list li{font-size:clamp(19px,2.65vw,42px)}
-body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block}body.project .word-bank{display:none!important}
+body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block;position:fixed;z-index:40;left:12px;right:12px;top:64px;bottom:12px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,44,37,.2);padding:16px 18px 22px;overflow:auto}body.quiz.show-words .pick-list{max-height:none}body.quiz.show-words .pick-head,body.quiz.show-words .pick-row{grid-template-columns:3.2em 3.2em minmax(0,1fr);padding:12px 10px;font-size:20px}body.quiz.show-words .pick-row input{width:28px;height:28px;accent-color:var(--action)}body.quiz.show-words .pick-tools button,#startFromList{min-height:44px;font-size:16px}#startFromList{display:none}body.quiz.show-words #startFromList{display:inline-flex}body.quiz.show-words .word-bank textarea,body.quiz.show-words #format,body.quiz.show-words .apply-row{display:none}body.project .word-bank{display:none!important}
 @media(max-width:900px){.top,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.word{font-size:clamp(40px,11vw,105px)}.sentence{font-size:clamp(28px,6vw,62px)}.shortcuts{display:none}}
 @media(max-width:470px){.top{padding-block:12px}main{padding-top:14px}.modes{margin-bottom:14px}.modes button{padding-inline:11px}.stage{padding-inline:14px}.transport{padding-inline:8px}.controls{gap:4px}.controls button{padding-inline:8px;font-size:14px}.list{grid-template-columns:1fr}.list li{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -86,7 +86,7 @@ body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block}
 <div class="grid">
 <section class="panel player" aria-label="课堂投屏">
 <div class="stage">
-<div class="stage-top"><span id="tag" class="pill">分音节跟读</span><span id="count" class="count"></span></div>
+<div class="stage-top"><span id="tag" class="pill">整词跟读</span><span id="count" class="count"></span></div>
 <div id="content" class="content"></div>
 <div id="phase" class="phase" role="status"></div><div class="meter" aria-hidden="true"><div id="meter"></div></div>
 </div>
@@ -111,7 +111,8 @@ body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block}
 <button type="button" id="pickZhWords">中文只留单词</button>
 <button type="button" id="pickZhNone">中文清空</button>
 </div>
-<p class="help pick-note">左列勾选后，英文听写报英文。右列勾选后，中文听写报中文。两套勾选互不影响，答案页只显示对应勾过的题。听写和答案时词表默认收起，避免投屏给学生看到。</p>
+<p class="help pick-note">左列勾选后，英文听写整词报英文。右列勾选后，中文听写整句报中文。点「开始听写」后词表会收起，避免投屏给学生看到。</p>
+<button id="startFromList" class="primary" type="button">开始听写</button>
 <div id="pickList" class="pick-list"></div>
 </div>
 <div class="fields">
@@ -119,9 +120,9 @@ body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block}
 <label>听写留白<select id="writeWait"><option value="5">5 秒</option><option value="10">10 秒</option><option value="15" selected>15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></label>
 <label>听写遍数<select id="repeat"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3" selected>3 遍</option></select></label>
 <label>语速<select id="rate"><option value=".7">慢速</option><option value=".85" selected>适中</option><option value="1">正常</option></select></label>
-<label class="voice">英语语音<span class="voice-row"><select id="voice" aria-label="英语语音"></select><button id="testVoice" type="button">试听英语</button></span></label>
-<label class="voice">中文语音<span class="voice-row"><select id="zhVoice" aria-label="中文语音"></select><button id="testZhVoice" type="button">试听中文</button></span></label>
-<p class="help">下拉里是这台电脑全部英语、中文语音，不再只剩以前那几个。优先选标成「较自然」的，名称里常有 Natural、Neural、Google。内置录音比较闷，只在没有更好的英语语音时再选。学校电脑如果全是「机械」，用 Edge 打开常会多出更好的语音。</p>
+<label>语速<select id="rate"><option value=".7">慢速</option><option value=".85" selected>适中</option><option value="1">正常</option></select></label>
+<p class="help">英语按整词的英式读音播放，不再把拆开的字母块单独读。中文听写按整句中文播放。出版社的课文原声不能公开转载，所以这里用整词词典读音。</p>
+<div class="voice-row"><button id="testVoice" type="button">试听英语</button><button id="testZhVoice" type="button">试听中文</button></div>
 </div>
 <div class="under"><button class="ghost" id="download" type="button">下载单文件版</button></div>
 </aside>
@@ -136,7 +137,7 @@ const phase = byId('phase');
 const message = byId('message');
 const modes = [...document.querySelectorAll('[data-mode]')];
 const synth = window.speechSynthesis;
-const options = ['readWait', 'writeWait', 'repeat', 'rate', 'voice', 'zhVoice'];
+const options = ['readWait', 'writeWait', 'repeat', 'rate'];
 const storageKey = 'morning-english-v1';
 const demo = [
   'progress | 进步；进展（名词） | *pro·gress',
@@ -177,6 +178,7 @@ const legacyPresets = {
 };
 const publisherSeries = 'https://ylyy.yilin.com/serial/92022330354994690?collectionId=92022034684874242&homePage=1&tab=1';
 // Unit titles are catalogue metadata. Vocabulary selections, glosses and model sentences are written for this tool.
+const textbookGlossary = {"7a": [["greet | 和（某人）打招呼（或问好）", "introduce | 介绍", "each other | 互相", "go by | 叫作，被称为", "glad | 高兴的", "same | 同一的，相同的", "hobby | 业余爱好", "grade | 年级，等级", "classmate | 同班同学", "friendly | 友好的", "full | （有）大量的；满的", "be full of | 满是...的", "energy | 精力，活力", "be good at | 擅长...", "slim | 苗条的", "polite | 有礼貌的", "smart | 聪明的；智能的", "ready | 愿意迅速做某事的；准备好的", "be ready to do sth | 愿意（或准备好）做某事", "other | & adj. 另外，其他", "interested | 感兴趣的", "be interested in | 对…感兴趣", "looks | [pl.]相貌，容貌", "character | 性格", "both | & det. 两个都", "enjoy | 享受…的乐趣，欣赏，喜爱", "pretty | 漂亮的，标致的", "shy | 腼腆的", "only | 只有，仅", "stay | linking v. 保持，继续是 vi. & n. 停留，逗留", "match | 比赛", "luck | 幸运，好运", "good luck | 祝成功，祝好运", "chess | 国际象棋", "Chinese chess | 中国象棋", "problem | 数学题；难题，困难", "weekend | 周末", "at the weekend | 在周末", "fun | 有趣的，使人快乐的 n. 开心，乐趣，好玩的事", "make friends with | 与…交朋友"], ["jog | 慢跑，慢步长跑（尤指锻炼） n. 慢跑", "paint | & vt. 用颜料画 vt. 在…上刷油漆 n. 绘画颜料；油漆", "paper-cutting | 剪纸", "all kinds of | 各种各样的", "fit | 健康的", "around | 围绕，环绕 adv. 到处，向各处", "change | 使不同 vi. & n. 改变，变化", "life | （pl. lives）个人生活；生命", "museum | 博物馆", "thing | 东西", "apart | 分开", "take apart | 拆卸，拆开（机器等）", "fix | 修理；安装", "endless | 无穷无尽的，不计其数的", "scientist | 科学家", "dream | 梦想；梦", "true | 真正的，实质的；确实的", "come true | 实现，成为现实", "club | 社团，俱乐部", "member | 成员", "geography | 地理（学）", "p.m. | 下午", "volleyball | 排球运动", "each | , pron. & adv. 每个，各自", "once | 一次", "join | & vi. 加入 vt. 与…一道去", "meeting | 集合，会面；会议", "sound | linking v. 听起来好像", "plan | , vi. & n. 打算；计划", "questionnaire | 调查表，问卷", "role | 角色", "model | 模范，典型；模特儿", "role model | 楷模，行为榜样", "design | & n. 设计", "skill | 技能；技艺", "painting | 画作", "artist | 艺术家，（尤指）画家", "master | 能手，擅长…者；大师，师父", "work | 作品；著作", "become | linking v. 成为，开始变得", "designer | 设计师", "would | modal v. （short form 'd）想（表达愿意、喜欢、不愿意等）", "would like | 愿意，想要", "future | 未来", "in the future | 在未来", "hope | , vi. & n. 希望"], ["gym | （= gymnasium /dʒɪmˈneɪziəm/）体育馆", "building | 楼房，建筑物", "field | 运动场", "sports field | 体育场", "dining | 吃饭", "hall | 大厅，礼堂", "dining hall | 食堂，餐厅", "lab | 实验室", "part | 部分", "modern | 现代化的，先进的；现代的", "as well | 也", "bright | 明亮的", "everyone | （= everybody）所有人，每人，人人", "perfect | 完美的", "spend | 度过，花（时间） vt. & vi. 花（钱）", "chat | & n. 闲聊", "exciting | 令人激动的", "take place | 进行，发生", "noticeboard | 布告板，告示牌", "gate | 大门", "news | 新闻；消息", "board | 布告牌；木板", "like | 例如；像", "more | , & pron. 更多的，更大的 adv. 更；更多", "trust | 相信", "really | 很，十分；真正地", "soon | 很快，马上", "teach | & vi. 教（课程），讲授", "team | 队；组", "form teacher | 班主任", "show | 演出；展览；节目；音乐会", "grey | （AmE gray）灰色的 n. 灰色", "different | 不同的", "thousand | 一千", "fact | 事实", "in fact | 确切地说；事实上", "borrow | 借", "newspaper | 报纸", "magazine | 杂志", "else | 其他的，别的", "care | 关心 n. 照顾；小心", "care about | 关心", "event | 公开活动；发生的事情", "together | 在一起，共同", "quite | 相当；非常", "large | 大的", "special | 特殊的，特别的"], ["a.m. | 上午", "get up | 起床", "activity | 活动", "housework | 家务劳动，家务事", "homework | 家庭作业", "weekday | 周工作日", "on weekdays | 在工作日", "usually | 通常地", "a little | 一点，少量；少量的，一些", "myself | 我自己；亲自", "enjoy oneself | 玩得痛快，得到乐趣", "first | , ord. num. & adv. 第一；首先", "term | 学期；期", "start | （从…）开始 vt. & vi. 开始，着手 n. 开头，开端", "writer | 作家", "language | 语言", "amazing | 令人大为惊奇的", "biology | 生物学", "living | 活着的，活的", "nature | 大自然；天性", "practise | & vt. （AmE practice）训练，练习", "field | 田，地；领域", "trip | 旅行", "field trip | 野外考察，实地考察", "leave | & vt. 离开 vt. 使保留", "leave for | 动身去，到…地方去", "pick | 采，摘；挑选", "would | modal v. 想（表示愿意、喜欢、不愿意等）", "of course | 当然", "seldom | 很少", "tennis | 网球", "roller skate | 滑旱冰，溜旱冰", "grow | & vi.（使）生长，发育", "tour | 参观；旅行", "website | 网站", "video | 视频", "outside | 在（向）外面 prep. 在（向）…外面", "peace | 平静；和平", "quiet | 宁静，平静", "teamwork | 团队合作", "better | 更好的", "tiring | 累人的", "duty | 职责，任务；责任，义务", "area | 区域；面积；领域", "take part in | 参加", "through | 以，凭借；通过；穿过", "group | 组，群，批", "turn | （依次轮到的）机会", "take turns | 轮流", "empty | 倒空，腾空 adj. 空的", "bin | 垃圾桶", "take care of | 照顾，照料", "something | 某事，某物"], ["lifestyle | 生活方式", "cucumber | 黄瓜", "lemon | 柠檬", "watermelon | 西瓜", "pepper | 甜椒；胡椒粉", "chocolate | 巧克力", "beef | 牛肉", "carrot | 胡萝卜", "pork | 猪肉", "sweet | 糖果；甜食 adj. 甜的；可爱的", "snack | 点心，小吃", "health | 健康", "delicious | 美味的", "important | 重要的", "diet | 日常饮食", "without | 没有", "pancake | 烙饼，薄饼", "tofu | 豆腐", "sugar | 食糖", "tooth | （pl. teeth）牙齿", "homebody | 喜欢待在家里的人", "mutton | 羊肉", "have a sweet tooth | 爱吃甜食", "stay up | 熬夜", "unhealthy | 不健康的", "need | 需要 n. 需要的事物；需要", "enough | & pron. 足够（的） adv. 足够地；相当", "less | & pron. 较少的，更少的 adv. 少，较少", "cheese | 奶酪", "piece | 块，片", "bowl | 一碗（的量）；碗", "salt | 盐", "packet | 小袋；小包装纸袋", "kilo | 千克；千米", "carton | 硬纸盒，塑料盒", "bottle | 一瓶（的量）；瓶子", "maybe | 也许；大概", "than | & conj. 比", "almost | 几乎", "chip | 炸薯条；炸薯片", "smartphone | 智能手机", "tablet | 平板电脑", "score | 分数，成绩；比分", "point | 得分；要点；观点；地点", "meal | 一餐所吃的食物；一顿饭", "porridge | 粥；麦片粥", "whole | 全部的，整个的 n. 全部；整个", "miss | 错过", "rest | 休息时间", "pie | 馅饼", "yogurt | （ = yoghurt）酸奶", "most | & pron. 大多数；几乎所有 adv. 最大，最多"], ["style | 样式；方式，作风", "blouse | 女式衬衫", "jacket | 夹克衫", "jeans | 牛仔裤", "scarf | （pl. scarves，scarfs）围巾", "tie | 领带", "T-shirt | T恤衫", "calm | 镇静的，沉着的", "fashion | 时装业；流行", "choose | & vi. 选择", "could | modal v.（礼貌地请求或征询许可）能，可以", "advice | 建议", "depend | 取决于", "depend on | 取决于；依靠", "skin | 皮肤", "such as | 例如；诸如…之类", "purple | 紫色 adj. 紫色的", "similar | 相似的", "example | 例子", "for example | 例如", "dark | 深色的；黑暗的 n. 黑暗，暗处", "mix | & n. 混合", "stand out | 突出，显眼", "match | & vi. 般配，相配", "suitable | 合适的，适宜的", "formal | 适合正式场合的，庄重的；正式的", "suit | 套装，西服", "casual | 非正式的，随便的", "comfortable | 舒适的", "primary | 初等教育的，小学教育的", "smart | 衣冠楚楚的，衣着讲究的", "date | 日期", "traditional | 传统的", "popular | 广受欢迎的；流行的", "type | 类型，种类", "festival | 节日；节", "wedding | 婚礼", "just | 仅仅，只不过；正好", "culture | 文化", "country | 国家", "history | 历史", "loose | 宽松的", "belt | 腰带，皮带", "close-fitting | 紧身的", "be made of | 由…制成", "silk | 丝绸", "feel | linking v. 摸起来", "smooth | 光滑的", "soft | 软的，柔软的", "cotton | 棉织物，棉布；棉花", "agree | & vt. 同意", "feature | 特点，特色", "material | 布料；材料，原料", "leather | 皮革", "size | 尺码；大小"], ["wise | 明智的", "yuan | （pl. yuan）元（中国货币单位）", "euro | 欧元（欧盟中某些国家的货币单位）", "pound | 英镑（英国货币单位）", "yen | （pl. yen）日元（日本货币单位）", "rouble | 卢布（俄罗斯货币单位）", "dollar | 元（美国、加拿大、澳大利亚等国的货币单位）", "key | 钥匙", "ring | 环状物，圈形的东西", "baseball | 棒球运动；棒球", "Russian | 俄罗斯（人）的，俄语的", "set | 一套，一副，一组（类似的东西）", "a set of | 一套，一副，组", "inside | 在（向）…里面 adv. 在（向）里面", "another | & det. 另一，又一", "colourful | （AmE colorful）五彩缤纷的；丰富多彩的", "surprise | 令人惊奇的事情（或消息等）", "player | 运动员", "protect | & vi. 保护，防护", "mall | 购物商场", "across | 在…对面；从…一边到另一边；遍及", "cost | 需付费，价钱为", "manage | 明智地使用 vt. & vi. 管理", "budget | 预算", "cover | 足以支付，够付", "education | 教育", "pay | & vt. 付款", "pay for | 支付", "flat | <英> 公寓", "daily | 每日的", "per cent | （pl. per cent）（AmE percent）百分之…", "expensive | 昂贵的", "save | & vi. 储蓄；节省", "bank | 银行", "account | 账户", "rainy | 阴雨的", "matter | 要紧，有重大影响", "pocket | 口袋", "pocket money | 零花钱", "notebook | 笔记本", "rest | 剩余部分；其他", "strawberry | 草莓", "bookshop | 书店", "eraser | <美> 橡皮", "as | 作为，当作 conj. 因为，由于；正如 adv. 和…一样", "present | 礼物", "away | （时间或空间上）离开，在（某距离）处；去别处", "shell | 壳，骨架", "deal | 交易", "coin | 硬币", "online | 在线上，在网上 adj. 线上的，网上的", "lucky | 带来好运的；幸运的", "lucky money | 压岁钱", "grandparent | （外）祖父，（外）祖母", "relative | 亲戚", "send | 发送", "red packet | 红包", "survey | 民意调查；概述", "in need | 在贫困中，在困难中", "beginning | 开头，开端", "habit | 习惯"], ["celebrate | & vt. 庆祝 vt. 颂扬", "Christmas | 圣诞节", "remember | 纪念；记住", "poet | 诗人", "dragon | 龙", "dragon boat | 龙舟", "race | 速度竞赛，赛跑", "dumpling | 汤团，饺子", "rice dumpling | 棕子", "Scottish | 苏格兰（人）的", "haggis | 哈吉斯（一种苏格兰美食）", "dish | 一道菜，菜肴", "poem | 诗，韵文", "lady | 女士；淑女", "gentleman | （pl. gentlemen）先生; 绅士", "spread | 使分散 vi. & vt. 传播 n. 传播，散布，扩展，蔓延", "doorstep | 门阶", "hang | & vi. 悬挂", "onion | 洋葱", "Greek | 希腊（人）的，希腊语的", "tradition | 传统", "symbol | 象征；符号", "midnight | 午夜", "strike | & vi. 敲，鸣，报时；撞击", "into | 进入, 到…里面", "in the hope of | 希望", "ahead | 在前面，向前", "carry | 拿，提，搬；携带", "suitcase | （旅行用的）手提箱", "block | 街区", "traveller | （AmE traveler）旅行者，游客", "wherever | 在任何地方", "violin | 小提琴", "lively | 轻快的；生气勃勃的", "spring roll | 春卷", "moment | 某个时刻；瞬间，片刻", "at the moment | 现在, 当时", "tonight | 在今晚", "lantern | 灯笼", "mountain | 高山，山岳", "climb | & vi. 攀登，爬", "natural | 自然的", "beauty | 美；美人", "respect | 尊敬", "elder | 长者，长辈 adj. 年纪较长的", "double | 双的；两倍的", "forever | 永远", "decorate | 装饰", "put up | 张贴，挂起", "Spring Festival couplets | 春联", "beforehand | 事先，预先", "prepare | 预备（饭菜） vt. & vi. 把…预备好", "meaning | 意义，意思", "during | 在…期间", "last | 持续", "till | & conj.（ = until）到…时，直到…为止", "heart | 内心，心脏"]]};
 const textbookVolumes = [
   {
     id:'7a', label:'七年级上册', edition:'2024 秋起用',
@@ -5137,8 +5139,6 @@ let session = 0;
 let cancelVoice = null;
 let cancelWait = null;
 let liveVoices = [];
-let savedVoice = '';
-let savedZhVoice = '';
 let saveError = false;
 let projectMode = false;
 const meter = byId('meter');
@@ -5209,9 +5209,21 @@ const bookGrade = byId('bookGrade');
 const bookTerm = byId('bookTerm');
 const bookUnit = byId('bookUnit');
 const practiceLists = new Map();
+function mergedLines(volume, number) {
+  const seen = new Set();
+  const out = [];
+  const extra = textbookGlossary[volume.id]?.[number] || [];
+  for (const line of [...extra, ...volume.units[number][1]]) {
+    const key = line.split('|')[0].replace(/\*\*/g,'').trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(line);
+  }
+  return out;
+}
 for (const volume of textbookVolumes) {
-  for (const [number, [title, lines]] of volume.units.entries()) {
-    practiceLists.set(lines.join('\n'), {volume, number, title, extended:false});
+  for (const [number, [title]] of volume.units.entries()) {
+    practiceLists.set(mergedLines(volume, number).join('\n'), {volume, number, title, extended:false});
     practiceLists.set(readingText(volume, number), {volume, number, title, extended:true});
   }
 }
@@ -5231,14 +5243,21 @@ function renderVolume(number = 0) {
   byId('bookNotice').hidden = !volume.notice;
 }
 function readingText(volume, number) {
-  const original = volume.units[number][1];
+  const original = mergedLines(volume, number);
   const extension = readingExtensions[volume.id]?.[number] ?? [];
-  return [...original.slice(0, -2), ...extension.slice(0, 4), ...original.slice(-2), ...extension.slice(4)].join('\n');
+  const seen = new Set(original.map(line => line.split('|')[0].replace(/\*\*/g,'').trim().toLowerCase()));
+  const extra = extension.filter(line => {
+    const key = line.split('|')[0].replace(/\*\*/g,'').trim().toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...original.slice(0, -2), ...extra.slice(0, 4), ...original.slice(-2), ...extra.slice(4)].join('\n');
 }
 function selectedPracticeText(extended = true) {
   const volume = currentVolume();
   const number = Number(bookUnit.value);
-  return extended ? readingText(volume, number) : volume.units[number][1].join('\n');
+  return extended ? readingText(volume, number) : mergedLines(volume, number).join('\n');
 }
 function renderActiveList() {
   const practice = practiceLists.get(source.value);
@@ -5254,10 +5273,8 @@ function renderActiveList() {
 }
 function persist() {
   const settings = Object.fromEntries(options.map(key => [key, byId(key).value]));
-  settings.voice = savedVoice;
-  settings.zhVoice = savedZhVoice;
   try {
-    localStorage.setItem(storageKey, JSON.stringify({text:source.value,settings,practiceFormat:2}));
+    localStorage.setItem(storageKey, JSON.stringify({text:source.value,settings,practiceFormat:3}));
     saveError = false;
   } catch {
     saveError = true;
@@ -5312,7 +5329,7 @@ function renderRead(row) {
     }
     content.append(line);
     if (row.chinese) content.append(element('p','translation',row.chinese));
-    return row.parts.length > 1 ? '分音节跟读' : '整词跟读';
+    return '整词跟读';
   }
   const sentence = element('h1','sentence');
   row.chunks.forEach((tokens, i) => {
@@ -5527,50 +5544,62 @@ function playBuiltIn(text, run, onBoundary) {
     clip.play().catch(() => finish(false,'音频无法播放，请点重播再试。'));
   });
 }
-function speak(text, run, voice, onBoundary) {
-  const chinese = /[\u3400-\u9fff]/.test(text);
-  const clip = textbookAudio[text] || builtInAudio[text];
-  if (!chinese && (byId('voice').value === 'builtin' || !voice) && clip) return playBuiltIn(text,run,onBoundary);
+function playUrl(url, run) {
+  return new Promise((resolve, reject) => {
+    if (run !== session) { resolve(false); return; }
+    const clip = new Audio(url);
+    clip.preload = 'auto';
+    clip.playbackRate = Number(byId('rate').value);
+    let settled = false;
+    let timer;
+    function finish(valid, error) {
+      if (settled || cancelVoice !== cancel) return;
+      settled = true;
+      cancelVoice = null;
+      clearTimeout(timer);
+      clip.pause();
+      if (error) reject(new Error(error));
+      else resolve(valid);
+    }
+    const cancel = () => finish(false);
+    cancelVoice = cancel;
+    timer = setTimeout(() => finish(false, '读音没有响应。'), 12000);
+    clip.onended = () => finish(true);
+    clip.onerror = () => finish(false, '读音暂时打不开。');
+    clip.play().catch(() => finish(false, '读音无法播放。'));
+  });
+}
+function speakSystem(text, run, chinese) {
   if (!synth || !window.SpeechSynthesisUtterance) return Promise.reject(new Error('当前浏览器不支持语音播放。'));
-  return new Promise((resolve,reject) => {
+  return new Promise((resolve, reject) => {
     if (run !== session) { resolve(false); return; }
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = voice?.lang || (chinese ? 'zh-CN' : 'en-US');
-    if (voice) utt.voice = voice;
+    utt.lang = chinese ? 'zh-CN' : 'en-GB';
     utt.rate = Number(byId('rate').value);
-    const which = chinese ? '中文' : '英语';
-    let boundaryTimer;
     let deadline;
     function finish(error = '', valid = true) {
       if (cancelVoice !== cancel) return;
       cancelVoice = null;
       clearTimeout(deadline);
-      clearInterval(boundaryTimer);
       if (error) reject(new Error(error));
       else resolve(valid);
     }
-    const cancel = () => finish('',false);
+    const cancel = () => finish('', false);
     cancelVoice = cancel;
     utt.onend = () => finish();
-    utt.onerror = event => finish('语音播放失败（' + event.error + '）。请换一个' + which + '语音，再点试听。');
-    const matches = [...text.matchAll(/\S+/g)];
-    let hasBoundary = false;
-    utt.onboundary = event => {
-      if (!onBoundary || event.name === 'sentence') return;
-      hasBoundary = true;
-      onBoundary(event.charIndex);
-    };
-    utt.onstart = () => {
-      if (!onBoundary || !matches.length) return;
-      let n = 0;
-      onBoundary(matches[n++].index);
-      boundaryTimer = setInterval(() => {
-        if (hasBoundary || n >= matches.length) { clearInterval(boundaryTimer); return; }
-        onBoundary(matches[n++].index);
-      },380 / utt.rate);
-    };
-    deadline = setTimeout(() => finish('语音没有响应。请换一个' + which + '语音后重试。'), Math.max(9000, text.length * 230 / utt.rate + 3500));
-    try { synth.speak(utt); } catch { finish('当前语音无法播放，请换一个' + which + '语音。'); }
+    utt.onerror = () => finish('语音播放失败。');
+    deadline = setTimeout(() => finish('语音没有响应。'), Math.max(9000, text.length * 230 / utt.rate + 3500));
+    try { synth.speak(utt); } catch { finish('当前语音无法播放。'); }
+  });
+}
+function speak(text, run) {
+  const spoken = String(text || '').replace(/\*\*/g, '').trim();
+  if (!spoken) return Promise.resolve(false);
+  const chinese = /[\u3400-\u9fff]/.test(spoken);
+  const url = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(spoken) + (chinese ? '&le=zh' : '&type=1');
+  return playUrl(url, run).catch(() => {
+    if (run !== session) return false;
+    return speakSystem(spoken, run, chinese);
   });
 }
 function waitFor(ms, run, tick) {
@@ -5608,53 +5637,30 @@ function changeMode(next) {
   syncRows();
   index = page = 0;
   suspended = completed = false;
-  const quiz = next === 'dictate' || next === 'recall' || next === 'enAnswers' || next === 'zhAnswers';
+  const picking = next === 'dictate' || next === 'recall';
+  const quiz = picking || next === 'enAnswers' || next === 'zhAnswers';
   document.body.classList.toggle('quiz', quiz);
-  if (quiz) document.body.classList.remove('show-words');
+  document.body.classList.toggle('show-words', picking);
   const toggle = byId('wordToggle');
   toggle.hidden = !quiz;
-  toggle.textContent = '显示词表';
-  toggle.setAttribute('aria-pressed','false');
+  toggle.textContent = picking ? '收起词表' : '显示词表';
+  toggle.setAttribute('aria-pressed', String(picking));
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   render();
 }
-async function readRow(row, run, voice) {
-  if (byId('voice').value === 'builtin' && (textbookAudio[row.word] || builtInAudio[row.word])) {
-    phase.textContent = '听完整单词';
-    return speak(row.word,run,voice);
-  }
-  if (row.parts.length > 1) {
-    const sounds = Object.hasOwn(syllableSpeech,row.word.toLowerCase()) ? syllableSpeech[row.word.toLowerCase()] : row.parts.map(p => p.replace(/\*/g,''));
-    phase.textContent = '听音节';
-    for (const [i, sound] of sounds.entries()) {
-      highlight('data-part',i);
-      if (!await speak(sound,run,voice) || !await waitFor(130,run)) return false;
-    }
-    highlight('data-part');
-    phase.textContent = '听完整单词';
-    return speak(row.word,run,voice);
-  }
-  phase.textContent = '听完整示范';
-  let start = 0;
-  for (const group of row.groups) {
-    const text = plain(group);
-    if (!await speak(text,run,voice,key => highlight('data-word',start + key))) return false;
-    start += text.length + 1;
-    if (row.groups.length > 1 && !await waitFor(280,run)) return false;
-  }
-  highlight('data-word');
-  return true;
+async function readRow(row, run) {
+  phase.textContent = '听完整读音';
+  return speak(row.word, run);
 }
-async function dictateRow(row, run, voice) {
-  const numberVoice = mode === 'recall' ? voice : (chineseVoice() || voice);
+async function dictateRow(row, run) {
   const spoken = mode === 'recall' ? plain(row.chinese) : row.word;
   phase.textContent = '报题号';
-  if (!await speak(numberVoice ? '第 ' + (index + 1) + ' 题' : 'Number ' + (index + 1),run,numberVoice || voice)) return false;
+  if (!await speak('第 ' + (index + 1) + ' 题', run)) return false;
   const times = Number(byId('repeat').value);
   for (let n = 1; n <= times; n++) {
     phase.textContent = '报读 ' + n + ' / ' + times;
-    if (!await speak(spoken,run,voice)) return false;
-    if (n < times && !await waitFor(1000,run)) return false;
+    if (!await speak(spoken, run)) return false;
+    if (n < times && !await waitFor(1000, run)) return false;
   }
   return true;
 }
@@ -5666,11 +5672,16 @@ async function start(advance = true) {
   if (completed) index = 0;
   playing = true;
   suspended = completed = false;
-  const voice = mode === 'recall' ? chineseVoice() : englishVoice();
+  document.body.classList.remove('show-words');
+  const wordToggle = byId('wordToggle');
+  if (wordToggle && !wordToggle.hidden) {
+    wordToggle.textContent = '显示词表';
+    wordToggle.setAttribute('aria-pressed', 'false');
+  }
   try {
     do {
       render();
-      const spoken = mode === 'read' ? await readRow(rows[index],run,voice) : await dictateRow(rows[index],run,voice);
+      const spoken = mode === 'read' ? await readRow(rows[index],run) : await dictateRow(rows[index],run);
       if (!spoken || run !== session) return;
       const length = Number(byId(mode === 'read' ? 'readWait' : 'writeWait').value) * 1000;
       const timer = element('div','timer');
@@ -5756,21 +5767,14 @@ if (savedPractice) {
 }
 renderVolume(savedPractice?.number);
 const legacyExample = Object.values(legacyPresets).some(preset => preset.text === savedText);
-const upgradeSample = savedPractice && !persisted.practiceFormat;
-source.value = savedText && !legacyExample && !upgradeSample ? savedText : selectedPracticeText();
-for (const key of options.filter(key => key !== 'voice' && key !== 'zhVoice')) {
+source.value = savedText && !legacyExample && persisted?.practiceFormat === 3 ? savedText : selectedPracticeText();
+for (const key of options) {
   const control = byId(key);
   if ([...control.options].some(option => option.value === persisted?.settings?.[key])) control.value = persisted.settings[key];
 }
-savedVoice = persisted?.settings?.voice || '';
-savedZhVoice = persisted?.settings?.zhVoice || '';
-populateVoices();
-synth?.addEventListener('voiceschanged',populateVoices);
 apply(false);
 appliedSource = source.value;
 for (const type of options) byId(type).addEventListener('change', () => {
-  if (type === 'voice') savedVoice = byId('voice').value;
-  if (type === 'zhVoice') savedZhVoice = byId('zhVoice').value;
   if (source.value === appliedSource) persist();
 });
 source.addEventListener('input', () => notify(source.value === appliedSource ? '' : '词表已修改，点击应用生效。'));
@@ -5802,6 +5806,14 @@ byId('wordToggle').addEventListener('click', () => {
   toggle.textContent = on ? '收起词表' : '显示词表';
   toggle.setAttribute('aria-pressed', String(on));
 });
+byId('startFromList').addEventListener('click', () => {
+  if (!['dictate','recall'].includes(mode)) changeMode(mode === 'recall' ? 'recall' : 'dictate');
+  document.body.classList.remove('show-words');
+  const toggle = byId('wordToggle');
+  toggle.textContent = '显示词表';
+  toggle.setAttribute('aria-pressed','false');
+  start();
+});
 byId('project').addEventListener('click',() => project(true));
 byId('exit').addEventListener('click',() => project(false));
 document.addEventListener('fullscreenchange',() => {
@@ -5819,7 +5831,7 @@ byId('testVoice').addEventListener('click',async () => {
   render();
   const run = session;
   try {
-    if (await speak('Good morning. Please listen and repeat.',run,englishVoice())) notify('英语语音播放完成。');
+    if (await speak('Good morning. Please listen and repeat.',run)) notify('英语语音播放完成。');
   } catch (error) {
     if (run === session) { synth?.cancel(); notify(error.message,true); }
   }
@@ -5829,7 +5841,7 @@ byId('testZhVoice').addEventListener('click',async () => {
   render();
   const run = session;
   try {
-    if (await speak('同学们，请准备听写。',run,chineseVoice())) notify('中文语音播放完成。');
+    if (await speak('同学们，请准备听写。',run)) notify('中文语音播放完成。');
   } catch (error) {
     if (run === session) { synth?.cancel(); notify(error.message,true); }
   }
