@@ -76,9 +76,9 @@ body.project header,body.project .modes,body.project .book-panel,body.project .s
 </section>
 <nav class="modes" aria-label="课堂模式">
 <button type="button" data-mode="read" aria-pressed="true">跟读</button>
-<button type="button" data-mode="dictate" aria-pressed="false">自动听写</button>
+<button type="button" data-mode="dictate" aria-pressed="false">英文听写</button>
 <button type="button" data-mode="recall" aria-pressed="false">中文默写</button>
-<button type="button" data-mode="answers" aria-pressed="false">英文答案</button>
+<button type="button" data-mode="answers" aria-pressed="false">答案</button>
 </nav>
 <div class="grid">
 <section class="panel player" aria-label="课堂投屏">
@@ -100,6 +100,7 @@ body.project header,body.project .modes,body.project .book-panel,body.project .s
 <div class="apply-row"><button id="apply" class="primary" type="button">应用词表</button><span id="total" class="message"></span></div>
 <p id="message" class="message" role="status" hidden></p>
 <div class="fields">
+<label>听写方式<select id="dictationKind"><option value="dictate">英文听写</option><option value="recall">中文默写</option></select></label>
 <label>跟读停顿<select id="readWait"><option value="2">2 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option></select></label>
 <label>听写留白<select id="writeWait"><option value="5">5 秒</option><option value="10">10 秒</option><option value="15" selected>15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></label>
 <label>听写遍数<select id="repeat"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3" selected>3 遍</option></select></label>
@@ -5104,10 +5105,11 @@ const textbookAudio = {
   "work well under pressure":"//MoxAAKYDYsAEpMIG7WFAjIgItcMTMUp0Qf5P//+s+fZlC+nrfrf10J5TuDFYDec//lDgIZNWwuauFoEhFP3DQROZRtv/////MoxBEMIDZQAEsMBP1jkkIneG1qDfFWbTg14A1nJDbToPnUkHsot6ln+uA1AAzv2+1dkfFGOAhQJ6EqincrX9C7uv8UXR/R//MoxBsJ4B52XgiEAPIp0N/b0P76PX//brUAC2X73xyN4Qzksh4LXxAoz2niz9LTNu/8d7Ndn9i+j67O1zHVb7f/v/uWP1QE//MoxC4KuB5yXhJCAM2w5QjITD1Z88rf//R/+u3YT7qdELuavbMidsN0xVYxSmPTkFs1p3/ybTIVsRDkgaA8DhB8+8BP6P////MoxD4LQCpMAGPYAFfd0IEpbWKKQxl3XcL8Rua7JW9Vx24+KkD2gr8ZKCLCMA4zSFEESFam3T4Fa/Loo8fXUd0o+5Nbv39v//MoxEwMACJIAU8AAOnq2lfuxL33bTWxGI3uY3c7zLQqM5mczodTPkLe5iPMjpOtmKvsRmVDKCYzY+lnvIifP3aPntw3U0J3//MoxFcVgpJIKY8QAcEg9i5gQBonmAlIYZAYCAhnQ1IVnSB2YSHZcRkhiUUp5mLjABAC49vAaBUds70ThbDnn/vJE5fNrdbi//MoxDwXsNKEAZzAANTgv///n88/42+cnK/rX/Wg09n18FDJNX/+AyjP//e9hlI+QDCTkkgEgG/W0JPASQTlbSYhF3liuD77//MoxBgTAOLRv894AkrPFtrMAcDh96ywGm5XnuwjYHAhj2PeZcHRNf+0kQnFQPqdEByoMVf///9TR/aXfQT90+t9UENKGnJz//MoxAcN6O60AD6YNJBV/JYFh1FlrU0hOMaDZPrP+mQevUnMaNn+2YByBNiZ/pORLP/mdqv+ou+KqwGH8P19aiyJUA7SSmWp//MoxAoNySrAAJPOVfTWDNS9M0rDTQL//7spjj3/jo2IeVAS/VQhAwSLMhgRA4IeKhIGjWNGxCB+k6oj9GSRKRyAeaydXo4e//MoxA0PwS71vgvOLvgRwec1WMQmCXuPAsF7aWDuuLW80RBacphQ1Re1LoIF3WeMuwyuo/+j//J8Bugf//VrAnDeeGOAD5hK//MoxAkMqQ7ZtgPEGNCJcYsSt8E6Jdutt1bVTq36GAjfcv0M3zP5Sl9DCnyoaxc9qf///9K4rZ9/4ZtQB/i0FMCFgNMm4Vss//MoxBENGGK8f08QACoZv8eFZ7IHq3REdY0RPu5IkuHXNkeG8Sneynf2/JLDXO/9Klw13SysAB1TVw9dnfEtNz7hkHw3/2I0//MoxBcSaxqEAYxQABY/vjMoFAI5F/+LZExMyf/5dXZz///5Q010OVyD///8kMRn25///2//Kk4X5AxkwboSJSP5f941n8IQ//MoxAgM6FagK88QAISj2ORgcFO7if0hxgy89Y9JG0UDYThpu5i3fR3ept19WtttjG6/+vUgtahSAmaAel32QnPO1agzlz4M//MoxA8M0NqtgBZSFMDUCo9zubpkIIcf9pKgdEDaLJ4NO2vaME9zwsoSMf+CBh8P5Cp9lm4MsbGjMdXA1aZg+wLgysb9FOF2//MoxBYM6SbEAJvKbDiMkJv40f9y/D7JlEx7LqA4ur5BfR+fyGjV//qvbfdEBmRp1DQQalWGGPVLUM4SRJuSD+oj4P9Ph+lA//MoxB0LYSLQAINEcAfwR5s1pympuHMvq/6dfO6FEUlRTsUCqcCg6Dl8GAvsmfQj79AWrr5OT/ICpnooERGe+GBhLjGsyu1+//MoxCoLgOr+WANQHhr/9GozfD+AYD0MOa3+qHpb3ppFkKjU9Jg2JdlnUErPqkxU6HkdAGJp7+cCrOJf////6+77dmlyEDLC//MoxDcM6NbdlAvSMEwAAQdnFyBVNecQUdN8d4Ubr7zipE1iNwJJdRg+BHuaUGP2yj27/////zv0////+ioAx1ZHgAYHqDgD//MoxD4M0M7WNoPQUPv8sQlYu/dxLje+/R+jd/FGtZ14K3h9ugTK705P////s1/KLUgrKQw1kDG9gO6I1Am321MBv5ssQgJP//MoxEUMOM7aPFPKVH/OgvXkPgT1MioEXOWKxxU0Ds10FLs2EBAVOGUW5NUdj8wE9gXIrtjcMd09vmMSm33jA8D7eI6gRBPT//MoxE8MkP7eWGsOUAx5ox8n6CjmxsMJxx9ev/sw3ktv0/61rlnrusdElAD9AZAYJ9NH4UtdoZFOgW6Nr+KS9U02NANc7kAH//MoxFcMoRLIqJPOUK35hWszgzktOV1//syWnT/qAIy+UIAcvpiFsNwqVqmCjSYs9Q8CMDBkklZJH1Q9w42Xb9pD9f7j04dz//MoxF8NQLcSXlPWTqeqxLq///5FQdUAM0f79wbAO99S9IyNibm7qjyMV/BCoVgOt0J//QVjupA+z/btyv+WxU7////NiI8s//MoxGUM4La9lA5WDEVKFQAhd//XOAA61pc42WrTYYtyaHf/TCAzP4sfh/EeYzm/1vUGPrf/IYP2lDkCOh90+cgg61UQKSSS//MoxGwM0LK9vg6UDEkkgHqFwELri8bd6ErAxvXzI/DbDLzZ2BZ/yH//IN7/xf/gU/gbE80E4B3jsO4tOwfOV/k7/upjk+mu//MoxHMM0GbJvg4MDFhDhalSoWoY+u5KPqPoSLfWclofbOVqf7t3q1K3//5i8PUGAC0lrJUX2b5tDu4FSej76AQyjOFyBsHM//MoxHoWqhLlvlPQimpGvqhqxLelSCZza+URX/B6FhiQvY9x0QYFci6iJPKSWFPgRr2hrKr3rGl6PWd3f//O7t27//11AIlo//MoxFoVmVLMfG4eiAhoH6li1ykEEVbFQcQqKC4vGKQOgkDTPFVyVFSbyaAS3QXX0HfUj5QvfKi26OOl7M4pVdyj6dX///+K//MoxD4QGTa5lA4OGH/9Su54Po6YxdLmraiEUWwmzJKfctSWDBTJ90lwyS/0An/6G/8z+rO2UpdShQKGgaAo0FPtD4AOSyAD//MoxDgMgSKkANJEpOaqYIcIEK6aiigGk7i2zR9DWqgIl///vwKSqyQFSEiygKRCbtxEBL2O//+8fQCCGOECBTJYUpt/HeOP//MoxEEMqFKk/08QAuwJwEO+PY8b/6C01/+7lxEl//yUMTcwLr//49ykHMD2C2Fww/6rdTMXyTGknFgwZLEEYH///8e7iZmZ//MoxEkYUyKMtYtoAC4LeS5TUgblz////84eTPmiaz6ZfN0jFBUt//Yxf8IBoIIzkM2hdpR/2Vbdvvu8Pld5TlF3FRpwmrIZ//MoxCINYRaw88MoAAOOYFFigpFWuQWI3qPfO/qZp/klBbtjcL8+FuAA6B65UfsBdwjwIB8oGwKgFu8T7PDYgvCaXvTCccN8//MoxCcNyRbGQJvKVAQCec/q/3+RPECAg4MOl8uqBmKoAu/nynGIM3mJu9McGizudfOnQGxWruq2MocvXC/f0w+93QPI9CJL//MoxCoSAbrBkMHLBNfq3x7+DFvnKrYoYnKZ3Spn4gWQjBAcr0EGxP3f7wZL/L9tthQB7GgbntaqJf5ITJg1WwoCVcxvQBdL//MoxB0MmJcWXgJEFn1/iX4NKnt6GHxggFzjRKPDB1n//XVnUBIYAGCZP///352dUqQ53W/JJPY2RkciMNMhUDrlFBMSQJkE//MoxCUOAw7AAjgKvZjlco9DMxFTVP/RFTWlRNxgIeQAAbYAAYAAwf/+K+v7p////9qVtXTze13LnMp0PUhw5biAfDjUJ/6q//MoxCgLek7SXggE8Jq0PIXmkhvezPwBAK7/qKGpCZkbPBwA4VR3X+2+H4PhguD5CIB///h+r/+lPf/7DuwkeUeO2//9lX/8//MoxDUMmErOWAYYBHHjoLUR5f23jg5aTGfN9L2U2XbHsgou8NCDPz/P/8/uJvepzpYpj5hpkZ4maq1av//9SqqkR+cCCjI3//MoxD0NGU68yA4KGF3KMtU7x5AplJB/2bxSR8OPgPToQ9CHo3qd1HxluwvQ9B8Vu/KmpV9NiS00mzKoFADv0IEbWKYw4HlS//MoxEMMKTbIUJPONJfJNiuthU0GC449QkfYUC93sFCflH1u9T6NXyv////c0koADGnbQEBzypTHkeDTaxuN8KkK1JhknEtU//MoxE0M2L7+XgvOGrBrf1WArmflhNn+FmuoJZVyAaexz4ZkQdoF+SSQwJANVwIVp+vlRFJj4P7WBoEV5xgWfu4OcHjy1N31//MoxFQMYK6+WA4SCOqlQVGENNv////7f/+rXTUCYKTMBa7AClxmQJmJjrGSoDt6fb0Fu4xKGjiTxH4i5sBHgkTFCzy9Kf/u//MoxF0MWJLFtgYQBv/47ET6WqO/+tUPMYuoGzmgKcE6RQzVuYz6lKif/79Az6OhlaUqBjobeeOoCYB///+gRPeDMJJOWf/1//MoxGYNEKalvg5KBFAWPAteL0hUSgBIFI3L7P9vo///9aCjFlDOhjtt71axkApUFIiJ//sdFToVLEQ6LBMBGkzFADFUDB+k//MoxGwMeSKUVmgEiFhLEsHQGELlkTw1JtOox/b/to7f667q+zd1bv/HW///6lbFPB3BwxxegSImwwm4HCJUJPv9v//6NLRr//MoxHUM6WJsFEgEZK813q66nGTjox/ZkWqJnjb61uQ5YiJrd5NuQLJlMEmsoFYRoigG5qk8FZXHf//f/XppeTsUtBLtlnvC//MoxHwKIDJVbFsSAELJ2IhJMXyrhU904siRQ09KnZLFqgayhYwKBSj24JHnLGD3MIr///9tRW/jxnqTxv+zo97zrCol3HpU//MoxI4M6CZIAGPeALI9ZbVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxJUM0C5AAHvWAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxJwKiCoYADGCBFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "work with your hands":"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"
 };
-const labels = {read:'跟读', dictate:'自动听写', recall:'中文默写', answers:'英文答案'};
+const labels = {read:'跟读', dictate:'英文听写', recall:'中文默写', answers:'答案'};
 const pageSize = 10;
 let rows = [];
 let mode = 'read';
+let answerKind = 'dictate';
 let index = 0;
 let page = 0;
 let playing = false;
@@ -5318,8 +5320,11 @@ function renderList() {
     const item = element('li');
     const entry = element('div');
     item.append(element('span','num',String(page * pageSize + n + 1).padStart(2,'0')),entry);
-    if (mode === 'answers') {
-      entry.append(element('strong','',row.word));
+    if (mode === 'answers' && answerKind === 'recall') {
+      entry.append(element('small','','题目：' + (plain(row.chinese) || '未提供中文')));
+      entry.append(element('strong','','答案：' + row.word));
+    } else if (mode === 'answers') {
+      entry.append(element('strong','','答案：' + row.word));
       if (row.chinese) entry.append(element('small','','释义：' + plain(row.chinese)));
     } else {
       entry.append(element('strong','',plain(row.chinese) || '未提供中文'));
@@ -5349,7 +5354,7 @@ function render() {
     return;
   }
   if (listMode) {
-    setStage(labels[mode],mode === 'answers' ? '大字是英文答案：自动听写听到的原文，也是中文默写要写的英文。小字只是释义。' : '看中文，在纸上写出对应的英文');
+    setStage(labels[mode],mode === 'answers' ? (answerKind === 'recall' ? '中文默写答案。每题上一行是中文题目，大字是应写的英文。' : '英文听写答案。每题大字是听到的英文，题号与听写顺序一致。') : '看中文，在纸上写出对应的英文');
     renderList();
     meter.style.width = ((page + 1) / pages * 100) + '%';
     return;
@@ -5357,7 +5362,7 @@ function render() {
   if (completed) {
     setStage(labels[mode], '已完成 ' + rows.length + ' 项');
     content.append(element('h1','empty',mode === 'read' ? '跟读完成' : '听写完成'));
-    const answers = element('button','primary','查看英文答案');
+    const answers = element('button','primary','查看答案');
     answers.addEventListener('click',() => changeMode('answers'));
     content.append(answers);
     meter.style.width = '100%';
@@ -5492,6 +5497,10 @@ function stop() {
 }
 function changeMode(next) {
   stop();
+  if (next === 'dictate' || next === 'recall') {
+    answerKind = next;
+    byId('dictationKind').value = next;
+  }
   mode = next;
   index = page = 0;
   suspended = completed = false;
@@ -5569,18 +5578,6 @@ async function start(advance = true) {
         meter.style.width = 100 * (1 - left / length) + '%';
       });
       if (!waited || run !== session) return;
-      if (mode === 'dictate') {
-        const answerRow = rows[index];
-        content.replaceChildren();
-        content.append(element('h1', /^[A-Za-z’'-]+$/.test(answerRow.word) ? 'word' : 'sentence', answerRow.word));
-        if (answerRow.chinese) content.append(element('p','translation','释义：' + plain(answerRow.chinese)));
-        setStage('听写答案','刚才读的就是这句英文');
-        const reveal = 4000;
-        const revealed = await waitFor(reveal,run,left => {
-          meter.style.width = 100 * (1 - left / reveal) + '%';
-        });
-        if (!revealed || run !== session) return;
-      }
       if (!advance) break;
       if (index === rows.length - 1) {
         completed = true;
@@ -5675,6 +5672,7 @@ byId('loadBookBasics').addEventListener('click', () => {
   applySource();
 });
 byId('apply').addEventListener('click',applySource);
+byId('dictationKind').addEventListener('change', () => changeMode(byId('dictationKind').value));
 modes.forEach(button => button.addEventListener('click', () => {
   if (source.value === appliedSource || applySource()) changeMode(button.dataset.mode);
 }));
