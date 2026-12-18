@@ -34,11 +34,12 @@ main{max-width:1490px;padding:28px 32px 40px;margin:auto}.modes{display:flex;gap
 .settings{padding:18px}.settings h2{font-size:17px;margin:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:11px}.ghost{padding:4px 7px;min-height:31px;color:var(--action);border:0;background:transparent;font-size:14px}
 textarea{width:100%;min-height:163px;resize:vertical;padding:9px 10px;line-height:1.55;border:1px solid #b7cabe;border-radius:10px;color:var(--ink);background:#f9fbf8;font-size:14px}
 .help{font-size:13px;color:var(--dim);line-height:1.5;margin:6px 0 10px}.help code{font-size:12px;overflow-wrap:anywhere}.apply-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.message{margin:8px 0 0;color:var(--dim);font-size:13px;overflow-wrap:anywhere}.error{color:#a32b25}
-.fields{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{font-size:14px;font-weight:650;display:flex;flex-direction:column;gap:4px;min-width:0}.fields select,.fields input{border:1px solid #b7cabe;border-radius:8px;min-height:38px;padding:5px 7px;color:var(--ink);background:white;width:100%}.voice{grid-column:1/-1}.voice-row{display:flex;gap:5px;align-items:center}.voice-row button{white-space:nowrap;min-height:38px;font-size:13px}.under{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.under button{font-size:13px}
+.fields{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{font-size:14px;font-weight:650;display:flex;flex-direction:column;gap:4px;min-width:0}.fields select,.fields input{border:1px solid #b7cabe;border-radius:8px;min-height:38px;padding:5px 7px;color:var(--ink);background:white;width:100%}.voice{grid-column:1/-1}.voice-row{display:flex;gap:5px;align-items:center}.voice-row button{white-space:nowrap;min-height:38px;font-size:13px}.pick-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pick-tools button{min-height:32px;padding:4px 8px;font-size:13px}.pick-note{margin:6px 0 0}.pick-list{max-height:320px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#f9fbf8}.pick-head,.pick-row{display:grid;grid-template-columns:2.2em 2.2em minmax(0,1fr);gap:6px;align-items:start;padding:6px 8px}.pick-head{position:sticky;top:0;background:#e1eee2;font-size:12px;font-weight:700;color:var(--green)}.pick-row{border-top:1px solid var(--line);font-weight:500;font-size:14px}.pick-row b{display:block;font-weight:650}.pick-row small{display:block;color:var(--dim);font-size:12px}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;width:100%;text-align:left;padding:0;margin:0;list-style:none}.list li{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:7px;padding:7px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,2vw,30px)}.list strong{display:block;font-weight:680}.list small{display:block;color:var(--dim);font-size:.72em}.num{color:var(--action);font-variant-numeric:tabular-nums;font-size:.76em;padding-top:.25em}
 .sound-large{display:flex;gap:7px;align-items:center;justify-content:center;width:75px;height:75px;border-radius:22px;background:var(--mint);color:var(--action)}.sound-large i{width:5px;height:24px}.sound-large i:nth-child(2){height:36px}.sound-large i:nth-child(3){height:46px}.sound-large i:nth-child(4){height:30px}.sound-large i:nth-child(5){height:18px}
 .timer{font-size:clamp(32px,6vw,84px);font-variant-numeric:tabular-nums;font-weight:760;color:var(--green);line-height:1.05}.empty{font-size:clamp(26px,4vw,46px)}
 body.project header,body.project .modes,body.project .book-panel,body.project .settings,body.project .shortcuts{display:none}body.project main{padding:0;max-width:none}body.project .grid{display:block}body.project .player{border:0;border-radius:0;min-height:100vh;display:flex;flex-direction:column}body.project .stage{flex:1;padding:23px clamp(18px,4vw,60px);border-radius:0}body.project .word{font-size:clamp(49px,11vw,175px)}body.project .sentence{font-size:clamp(30px,5.6vw,100px)}body.project .list li{font-size:clamp(19px,2.65vw,42px)}
+body.quiz .word-bank{display:none}body.quiz.show-words .word-bank{display:block}body.project .word-bank{display:none!important}
 @media(max-width:900px){.top,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.word{font-size:clamp(40px,11vw,105px)}.sentence{font-size:clamp(28px,6vw,62px)}.shortcuts{display:none}}
 @media(max-width:470px){.top{padding-block:12px}main{padding-top:14px}.modes{margin-bottom:14px}.modes button{padding-inline:11px}.stage{padding-inline:14px}.transport{padding-inline:8px}.controls{gap:4px}.controls button{padding-inline:8px;font-size:14px}.list{grid-template-columns:1fr}.list li{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -47,6 +48,7 @@ body.project header,body.project .modes,body.project .book-panel,body.project .s
 <body>
 <header><div class="top">
 <div class="brand"><span class="mark bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="brand-text"><strong>英语早读</strong><small>MORNING ENGLISH</small></div></div>
+<button id="wordToggle" type="button" hidden>显示词表</button>
 <button id="project" type="button">全屏投屏</button>
 </div></header>
 <main>
@@ -77,8 +79,9 @@ body.project header,body.project .modes,body.project .book-panel,body.project .s
 <nav class="modes" aria-label="课堂模式">
 <button type="button" data-mode="read" aria-pressed="true">跟读</button>
 <button type="button" data-mode="dictate" aria-pressed="false">英文听写</button>
-<button type="button" data-mode="recall" aria-pressed="false">中文默写</button>
-<button type="button" data-mode="answers" aria-pressed="false">答案</button>
+<button type="button" data-mode="recall" aria-pressed="false">中文听写</button>
+<button type="button" data-mode="enAnswers" aria-pressed="false">英文答案</button>
+<button type="button" data-mode="zhAnswers" aria-pressed="false">中文答案</button>
 </nav>
 <div class="grid">
 <section class="panel player" aria-label="课堂投屏">
@@ -93,19 +96,32 @@ body.project header,body.project .modes,body.project .book-panel,body.project .s
 </div>
 </section>
 <aside class="panel settings" aria-label="教师设置">
+<div class="word-bank" id="wordBank">
 <div class="section-head"><h2><label for="source">课堂词表</label></h2></div>
 <p class="active-list" id="activeList"></p>
 <textarea id="source" spellcheck="false" placeholder="benefit&#9;好处；益处" aria-describedby="activeList format"></textarea>
 <div class="help" id="format">每行一条。英文与中文之间用 Tab 或 <code>|</code>。可加第三列指定音节，如 <code>benefit | 好处 | *ben·e·fit</code>。句子可用 <code> / </code> 拆意群、用 <code>**重点**</code> 标色。</div>
 <div class="apply-row"><button id="apply" class="primary" type="button">应用词表</button><span id="total" class="message"></span></div>
 <p id="message" class="message" role="status" hidden></p>
+<div class="pick-tools" aria-label="听写勾选">
+<button type="button" id="pickEnAll">英文全选</button>
+<button type="button" id="pickEnWords">英文只留单词</button>
+<button type="button" id="pickEnNone">英文清空</button>
+<button type="button" id="pickZhAll">中文全选</button>
+<button type="button" id="pickZhWords">中文只留单词</button>
+<button type="button" id="pickZhNone">中文清空</button>
+</div>
+<p class="help pick-note">左列勾选后，英文听写报英文。右列勾选后，中文听写报中文。两套勾选互不影响，答案页只显示对应勾过的题。听写和答案时词表默认收起，避免投屏给学生看到。</p>
+<div id="pickList" class="pick-list"></div>
+</div>
 <div class="fields">
-<label>听写方式<select id="dictationKind"><option value="dictate">英文听写</option><option value="recall">中文默写</option></select></label>
 <label>跟读停顿<select id="readWait"><option value="2">2 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option></select></label>
 <label>听写留白<select id="writeWait"><option value="5">5 秒</option><option value="10">10 秒</option><option value="15" selected>15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></label>
 <label>听写遍数<select id="repeat"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3" selected>3 遍</option></select></label>
 <label>语速<select id="rate"><option value=".7">慢速</option><option value=".85" selected>适中</option><option value="1">正常</option></select></label>
-<label class="voice">英语语音<span class="voice-row"><select id="voice" aria-label="英语语音"></select><button id="testVoice" type="button">试听</button></span></label>
+<label class="voice">英语语音<span class="voice-row"><select id="voice" aria-label="英语语音"></select><button id="testVoice" type="button">试听英语</button></span></label>
+<label class="voice">中文语音<span class="voice-row"><select id="zhVoice" aria-label="中文语音"></select><button id="testZhVoice" type="button">试听中文</button></span></label>
+<p class="help">下拉里是这台电脑全部英语、中文语音，不再只剩以前那几个。优先选标成「较自然」的，名称里常有 Natural、Neural、Google。内置录音比较闷，只在没有更好的英语语音时再选。学校电脑如果全是「机械」，用 Edge 打开常会多出更好的语音。</p>
 </div>
 <div class="under"><button class="ghost" id="download" type="button">下载单文件版</button></div>
 </aside>
@@ -120,7 +136,7 @@ const phase = byId('phase');
 const message = byId('message');
 const modes = [...document.querySelectorAll('[data-mode]')];
 const synth = window.speechSynthesis;
-const options = ['readWait', 'writeWait', 'repeat', 'rate', 'voice'];
+const options = ['readWait', 'writeWait', 'repeat', 'rate', 'voice', 'zhVoice'];
 const storageKey = 'morning-english-v1';
 const demo = [
   'progress | 进步；进展（名词） | *pro·gress',
@@ -5105,11 +5121,13 @@ const textbookAudio = {
   "work well under pressure":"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r0EGxP3f7wZL/L9tthQB7GgbntaqJf5ITJg1WwoCVcxvQBdL//MoxB0MmJcWXgJEFn1/iX4NKnt6GHxggFzjRKPDB1n//XVnUBIYAGCZP///352dUqQ53W/JJPY2RkciMNMhUDrlFBMSQJkE//MoxCUOAw7AAjgKvZjlco9DMxFTVP/RFTWlRNxgIeQAAbYAAYAAwf/+K+v7p////9qVtXTze13LnMp0PUhw5biAfDjUJ/6q//MoxCgLek7SXggE8Jq0PIXmkhvezPwBAK7/qKGpCZkbPBwA4VR3X+2+H4PhguD5CIB///h+r/+lPf/7DuwkeUeO2//9lX/8//MoxDUMmErOWAYYBHHjoLUR5f23jg5aTGfN9L2U2XbHsgou8NCDPz/P/8/uJvepzpYpj5hpkZ4maq1av//9SqqkR+cCCjI3//MoxD0NGU68yA4KGF3KMtU7x5AplJB/2bxSR8OPgPToQ9CHo3qd1HxluwvQ9B8Vu/KmpV9NiS00mzKoFADv0IEbWKYw4HlS//MoxEMMKTbIUJPONJfJNiuthU0GC449QkfYUC93sFCflH1u9T6NXyv////c0koADGnbQEBzypTHkeDTaxuN8KkK1JhknEtU//MoxE0M2L7+XgvOGrBrf1WArmflhNn+FmuoJZVyAaexz4ZkQdoF+SSQwJANVwIVp+vlRFJj4P7WBoEV5xgWfu4OcHjy1N31//MoxFQMYK6+WA4SCOqlQVGENNv////7f/+rXTUCYKTMBa7AClxmQJmJjrGSoDt6fb0Fu4xKGjiTxH4i5sBHgkTFCzy9Kf/u//MoxF0MWJLFtgYQBv/47ET6WqO/+tUPMYuoGzmgKcE6RQzVuYz6lKif/79Az6OhlaUqBjobeeOoCYB///+gRPeDMJJOWf/1//MoxGYNEKalvg5KBFAWPAteL0hUSgBIFI3L7P9vo///9aCjFlDOhjtt71axkApUFIiJ//sdFToVLEQ6LBMBGkzFADFUDB+k//MoxGwMeSKUVmgEiFhLEsHQGELlkTw1JtOox/b/to7f667q+zd1bv/HW///6lbFPB3BwxxegSImwwm4HCJUJPv9v//6NLRr//MoxHUM6WJsFEgEZK813q66nGTjox/ZkWqJnjb61uQ5YiJrd5NuQLJlMEmsoFYRoigG5qk8FZXHf//f/XppeTsUtBLtlnvC//MoxHwKIDJVbFsSAELJ2IhJMXyrhU904siRQ09KnZLFqgayhYwKBSj24JHnLGD3MIr///9tRW/jxnqTxv+zo97zrCol3HpU//MoxI4M6CZIAGPeALI9ZbVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxJUM0C5AAHvWAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxJwKiCoYADGCBFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "work with your hands":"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"
 };
-const labels = {read:'跟读', dictate:'英文听写', recall:'中文默写', answers:'答案'};
+const labels = {read:'跟读', dictate:'英文听写', recall:'中文听写', enAnswers:'英文答案', zhAnswers:'中文答案'};
 const pageSize = 10;
+let allRows = [];
 let rows = [];
+let enPick = [];
+let zhPick = [];
 let mode = 'read';
-let answerKind = 'dictate';
 let index = 0;
 let page = 0;
 let playing = false;
@@ -5120,6 +5138,7 @@ let cancelVoice = null;
 let cancelWait = null;
 let liveVoices = [];
 let savedVoice = '';
+let savedZhVoice = '';
 let saveError = false;
 let projectMode = false;
 const meter = byId('meter');
@@ -5236,6 +5255,7 @@ function renderActiveList() {
 function persist() {
   const settings = Object.fromEntries(options.map(key => [key, byId(key).value]));
   settings.voice = savedVoice;
+  settings.zhVoice = savedZhVoice;
   try {
     localStorage.setItem(storageKey, JSON.stringify({text:source.value,settings,practiceFormat:2}));
     saveError = false;
@@ -5250,12 +5270,14 @@ function apply(announce = true) {
     return false;
   }
   stop();
-  rows = result;
+  allRows = result;
+  resetPicks();
+  syncRows();
   index = page = 0;
   completed = suspended = false;
   renderActiveList();
   persist();
-  byId('total').textContent = rows.length + ' 条';
+  byId('total').textContent = allRows.length + ' 条';
   const hint = warnings.slice(0, 3).join('。') || (announce ? (saveError ? '已应用。此浏览器无法保存词表。' : '已应用，词表保存在这台设备。') : '');
   notify(hint, warnings.length > 0);
   render();
@@ -5314,20 +5336,74 @@ function renderRead(row) {
   }
   return row.groups.length > 1 ? '按意群跟读' : '句子逐词跟读';
 }
+function isWordItem(row) {
+  return !/[.?!]/.test(row.word) && row.word.split(/\s+/).length <= 6;
+}
+function resetPicks() {
+  enPick = allRows.map(isWordItem);
+  zhPick = allRows.map(row => isWordItem(row) && !!plain(row.chinese));
+  renderPicks();
+}
+function syncRows() {
+  if (mode === 'dictate' || mode === 'enAnswers') rows = allRows.filter((_, i) => enPick[i]);
+  else if (mode === 'recall' || mode === 'zhAnswers') rows = allRows.filter((_, i) => zhPick[i]);
+  else rows = allRows.slice();
+}
+function renderPicks() {
+  const box = byId('pickList');
+  box.replaceChildren();
+  const head = element('div','pick-head');
+  head.append(element('span','','英'), element('span','','中'), element('span','','词条'));
+  box.append(head);
+  if (!allRows.length) return;
+  allRows.forEach((row, i) => {
+    const line = element('label','pick-row');
+    const en = document.createElement('input');
+    en.type = 'checkbox';
+    en.checked = !!enPick[i];
+    en.setAttribute('aria-label','选入英文听写');
+    en.addEventListener('change', () => { enPick[i] = en.checked; if (!playing) refreshPractice(); });
+    const zh = document.createElement('input');
+    zh.type = 'checkbox';
+    zh.checked = !!zhPick[i];
+    zh.disabled = !plain(row.chinese);
+    zh.setAttribute('aria-label','选入中文听写');
+    zh.addEventListener('change', () => { zhPick[i] = zh.checked; if (!playing) refreshPractice(); });
+    const text = element('span','');
+    text.append(element('b','', row.word));
+    if (row.chinese) text.append(element('small','', plain(row.chinese)));
+    line.append(en, zh, text);
+    box.append(line);
+  });
+}
+function refreshPractice() {
+  const keep = index;
+  syncRows();
+  index = Math.min(keep, Math.max(0, rows.length - 1));
+  page = 0;
+  render();
+}
+function setPick(kind, value) {
+  allRows.forEach((row, i) => {
+    const on = value === 'all' || (value === 'words' && isWordItem(row));
+    if (kind === 'en') enPick[i] = on;
+    else if (plain(row.chinese)) zhPick[i] = on;
+  });
+  renderPicks();
+  if (!playing) refreshPractice();
+}
 function renderList() {
   const list = element('ol','list');
   rows.slice(page * pageSize, (page + 1) * pageSize).forEach((row, n) => {
     const item = element('li');
     const entry = element('div');
     item.append(element('span','num',String(page * pageSize + n + 1).padStart(2,'0')),entry);
-    if (mode === 'answers' && answerKind === 'recall') {
-      entry.append(element('small','','题目：' + (plain(row.chinese) || '未提供中文')));
-      entry.append(element('strong','','答案：' + row.word));
-    } else if (mode === 'answers') {
-      entry.append(element('strong','','答案：' + row.word));
-      if (row.chinese) entry.append(element('small','','释义：' + plain(row.chinese)));
+    if (mode === 'zhAnswers') {
+      entry.append(element('small','','听到：' + (plain(row.chinese) || '未提供中文')));
+      entry.append(element('strong','','应写：' + row.word));
     } else {
-      entry.append(element('strong','',plain(row.chinese) || '未提供中文'));
+      entry.append(element('strong','','应写：' + row.word));
+      if (row.chinese) entry.append(element('small','','释义：' + plain(row.chinese)));
     }
     list.append(item);
   });
@@ -5336,7 +5412,7 @@ function renderList() {
 function render() {
   content.replaceChildren();
   meter.style.width = '0%';
-  const listMode = mode === 'recall' || mode === 'answers';
+  const listMode = mode === 'enAnswers' || mode === 'zhAnswers';
   const pages = Math.ceil(rows.length / pageSize);
   const pos = listMode ? page : index;
   const limit = listMode ? pages : rows.length;
@@ -5349,21 +5425,22 @@ function render() {
   byId('replay').disabled = byId('play').disabled = !rows.length;
   byId('play').textContent = playing ? '暂停' : completed ? '重新开始' : suspended ? '继续本项' : '开始' + (mode === 'read' ? '跟读' : '听写');
   if (!rows.length) {
-    setStage(labels[mode],'从右侧粘贴并应用词表。');
-    content.append(element('h1','empty','等待词表'));
+    const emptyHint = mode === 'dictate' || mode === 'enAnswers' ? '请先在右侧勾选“英”。' : mode === 'recall' || mode === 'zhAnswers' ? '请先在右侧勾选“中”。' : '从右侧粘贴并应用词表。';
+    setStage(labels[mode], emptyHint);
+    content.append(element('h1','empty', mode === 'read' ? '等待词表' : '还没有勾选'));
     return;
   }
   if (listMode) {
-    setStage(labels[mode],mode === 'answers' ? (answerKind === 'recall' ? '中文默写答案。每题上一行是中文题目，大字是应写的英文。' : '英文听写答案。每题大字是听到的英文，题号与听写顺序一致。') : '看中文，在纸上写出对应的英文');
+    setStage(labels[mode], mode === 'zhAnswers' ? '中文听写答案。上一行是听到的中文，大字是应写的英文。只含勾选的题。' : '英文听写答案。大字是听到的英文。只含勾选的题。');
     renderList();
     meter.style.width = ((page + 1) / pages * 100) + '%';
     return;
   }
   if (completed) {
     setStage(labels[mode], '已完成 ' + rows.length + ' 项');
-    content.append(element('h1','empty',mode === 'read' ? '跟读完成' : '听写完成'));
-    const answers = element('button','primary','查看答案');
-    answers.addEventListener('click',() => changeMode('answers'));
+    content.append(element('h1','empty', mode === 'read' ? '跟读完成' : '听写完成'));
+    const answers = element('button','primary', mode === 'recall' ? '查看中文答案' : '查看英文答案');
+    answers.addEventListener('click',() => changeMode(mode === 'recall' ? 'zhAnswers' : 'enAnswers'));
     content.append(answers);
     meter.style.width = '100%';
     return;
@@ -5373,8 +5450,8 @@ function render() {
     setStage(tag,suspended ? '已暂停，继续时从本项开头播放' : '听示范，再跟读');
   } else {
     appendSound();
-    content.append(element('h1','empty','听音写英文'),element('p','translation','请在纸上作答'));
-    setStage('第 ' + (index + 1) + ' 题',suspended ? '已暂停，继续时重新报读本题' : '等待报读');
+    content.append(element('h1','empty', mode === 'recall' ? '听中文，写英文' : '听英文，写英文'), element('p','translation','请在纸上作答'));
+    setStage('第 ' + (index + 1) + ' 题', suspended ? '已暂停，继续时重新报读本题' : '等待报读');
   }
 }
 function highlight(selector, key) {
@@ -5383,19 +5460,46 @@ function highlight(selector, key) {
   const mark = content.querySelector('[' + selector + '="' + key + '"]');
   if (mark) mark.classList.add('lit');
 }
+function voiceScore(voice) {
+  const name = (voice.name + ' ' + voice.voiceURI).toLowerCase();
+  let score = 0;
+  if (/natural|neural|premium|enhanced|wavenet/.test(name)) score += 100;
+  if (/google|microsoft/.test(name)) score += 40;
+  if (/samantha|daniel|karen|moira|serena|allison|ava|aria|jenny|guy|sonia|libby|xiaoxiao|yunxi|xiaoyi|yunyang|xiaoxuan|yunjian/.test(name)) score += 30;
+  if (/en-us|en-gb|zh-cn|cmn/.test(voice.lang.toLowerCase())) score += 15;
+  if (/espeak|compact|android|robot|zarvox|bad news|whisper|albert|fred|bahh|bells|boing|cellos|trinoids|superstar|junior|kathy|grandma|grandpa/.test(name)) score -= 80;
+  if (voice.localService && score < 50) score -= 15;
+  return score;
+}
+function voiceLabel(voice) {
+  const score = voiceScore(voice);
+  const kind = score >= 60 ? '较自然' : score < 0 ? '机械' : '一般';
+  return voice.name + ' · ' + voice.lang + ' · ' + kind + (voice.localService ? '' : '（联网）');
+}
+function fillVoices(select, voices, saved, blank) {
+  const ranked = [...voices].sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
+  select.replaceChildren(new Option(blank, ''));
+  if (select.id === 'voice') select.add(new Option('内置录音（较闷，仅已录单词）', 'builtin'));
+  for (const voice of ranked) select.add(new Option(voiceLabel(voice), voice.voiceURI));
+  const values = [...select.options].map(option => option.value);
+  select.value = values.includes(saved) ? saved : '';
+}
 function populateVoices() {
   liveVoices = synth ? synth.getVoices() : [];
-  const select = byId('voice');
-  select.replaceChildren(new Option('自动选择英语语音',''));
-  const english = liveVoices.filter(v => /^en\b/i.test(v.lang));
-  for (const voice of english) {
-    select.add(new Option(voice.name + ' · ' + voice.lang + (voice.localService ? '' : '（联网）'),voice.voiceURI));
-  }
-  select.value = english.some(v => v.voiceURI === savedVoice) ? savedVoice : '';
+  fillVoices(byId('voice'), liveVoices.filter(v => /^en\b/i.test(v.lang)), savedVoice, '自动，优先较自然的英语');
+  fillVoices(byId('zhVoice'), liveVoices.filter(v => /^zh\b/i.test(v.lang)), savedZhVoice, '自动，优先较自然的中文');
+}
+function chosenVoice(selectId, langRe) {
+  const chosen = byId(selectId).value;
+  if (chosen === 'builtin') return null;
+  const pool = liveVoices.filter(v => langRe.test(v.lang));
+  return pool.find(v => v.voiceURI === chosen) || [...pool].sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
 }
 function englishVoice() {
-  const en = liveVoices.filter(v => /^en\b/i.test(v.lang));
-  return en.find(v => v.voiceURI === byId('voice').value) || en.find(v => v.localService && /^en-US/i.test(v.lang)) || en.find(v => v.localService) || en[0];
+  return chosenVoice('voice', /^en\b/i);
+}
+function chineseVoice() {
+  return chosenVoice('zhVoice', /^zh\b/i);
 }
 function playBuiltIn(text, run, onBoundary) {
   return new Promise((resolve,reject) => {
@@ -5424,14 +5528,17 @@ function playBuiltIn(text, run, onBoundary) {
   });
 }
 function speak(text, run, voice, onBoundary) {
-  if ((!voice || !voice.localService) && (Object.hasOwn(textbookAudio,text) || Object.hasOwn(builtInAudio,text))) return playBuiltIn(text,run,onBoundary);
+  const chinese = /[\u3400-\u9fff]/.test(text);
+  const clip = textbookAudio[text] || builtInAudio[text];
+  if (!chinese && (byId('voice').value === 'builtin' || !voice) && clip) return playBuiltIn(text,run,onBoundary);
   if (!synth || !window.SpeechSynthesisUtterance) return Promise.reject(new Error('当前浏览器不支持语音播放。'));
   return new Promise((resolve,reject) => {
     if (run !== session) { resolve(false); return; }
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = voice?.lang || 'en-US';
+    utt.lang = voice?.lang || (chinese ? 'zh-CN' : 'en-US');
     if (voice) utt.voice = voice;
     utt.rate = Number(byId('rate').value);
+    const which = chinese ? '中文' : '英语';
     let boundaryTimer;
     let deadline;
     function finish(error = '', valid = true) {
@@ -5445,7 +5552,7 @@ function speak(text, run, voice, onBoundary) {
     const cancel = () => finish('',false);
     cancelVoice = cancel;
     utt.onend = () => finish();
-    utt.onerror = event => finish('语音播放失败（' + event.error + '）。请选择其他英语语音，再点试听。');
+    utt.onerror = event => finish('语音播放失败（' + event.error + '）。请换一个' + which + '语音，再点试听。');
     const matches = [...text.matchAll(/\S+/g)];
     let hasBoundary = false;
     utt.onboundary = event => {
@@ -5462,8 +5569,8 @@ function speak(text, run, voice, onBoundary) {
         onBoundary(matches[n++].index);
       },380 / utt.rate);
     };
-    deadline = setTimeout(() => finish('语音没有响应。请换一个英语语音后重试。'), Math.max(9000, text.length * 230 / utt.rate + 3500));
-    try { synth.speak(utt); } catch { finish('当前语音无法播放，请换一个英语语音。'); }
+    deadline = setTimeout(() => finish('语音没有响应。请换一个' + which + '语音后重试。'), Math.max(9000, text.length * 230 / utt.rate + 3500));
+    try { synth.speak(utt); } catch { finish('当前语音无法播放，请换一个' + which + '语音。'); }
   });
 }
 function waitFor(ms, run, tick) {
@@ -5497,22 +5604,26 @@ function stop() {
 }
 function changeMode(next) {
   stop();
-  if (next === 'dictate' || next === 'recall') {
-    answerKind = next;
-    byId('dictationKind').value = next;
-  }
   mode = next;
+  syncRows();
   index = page = 0;
   suspended = completed = false;
+  const quiz = next === 'dictate' || next === 'recall' || next === 'enAnswers' || next === 'zhAnswers';
+  document.body.classList.toggle('quiz', quiz);
+  if (quiz) document.body.classList.remove('show-words');
+  const toggle = byId('wordToggle');
+  toggle.hidden = !quiz;
+  toggle.textContent = '显示词表';
+  toggle.setAttribute('aria-pressed','false');
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   render();
 }
 async function readRow(row, run, voice) {
+  if (byId('voice').value === 'builtin' && (textbookAudio[row.word] || builtInAudio[row.word])) {
+    phase.textContent = '听完整单词';
+    return speak(row.word,run,voice);
+  }
   if (row.parts.length > 1) {
-    if ((!voice || !voice.localService) && Object.hasOwn(textbookAudio,row.word)) {
-      phase.textContent = '听完整单词';
-      return speak(row.word,run,voice);
-    }
     const sounds = Object.hasOwn(syllableSpeech,row.word.toLowerCase()) ? syllableSpeech[row.word.toLowerCase()] : row.parts.map(p => p.replace(/\*/g,''));
     phase.textContent = '听音节';
     for (const [i, sound] of sounds.entries()) {
@@ -5535,26 +5646,27 @@ async function readRow(row, run, voice) {
   return true;
 }
 async function dictateRow(row, run, voice) {
-  const numberVoice = liveVoices.find(v => /^zh\b/i.test(v.lang) && v.localService);
+  const numberVoice = mode === 'recall' ? voice : (chineseVoice() || voice);
+  const spoken = mode === 'recall' ? plain(row.chinese) : row.word;
   phase.textContent = '报题号';
   if (!await speak(numberVoice ? '第 ' + (index + 1) + ' 题' : 'Number ' + (index + 1),run,numberVoice || voice)) return false;
   const times = Number(byId('repeat').value);
   for (let n = 1; n <= times; n++) {
     phase.textContent = '报读 ' + n + ' / ' + times;
-    if (!await speak(row.word,run,voice)) return false;
+    if (!await speak(spoken,run,voice)) return false;
     if (n < times && !await waitFor(1000,run)) return false;
   }
   return true;
 }
 async function start(advance = true) {
-  if (!rows.length || !['read','dictate'].includes(mode)) return;
+  if (!rows.length || !['read','dictate','recall'].includes(mode)) return;
   if (source.value !== appliedSource && !applySource()) return;
   stop();
   const run = session;
   if (completed) index = 0;
   playing = true;
   suspended = completed = false;
-  const voice = englishVoice();
+  const voice = mode === 'recall' ? chineseVoice() : englishVoice();
   try {
     do {
       render();
@@ -5562,15 +5674,15 @@ async function start(advance = true) {
       if (!spoken || run !== session) return;
       const length = Number(byId(mode === 'read' ? 'readWait' : 'writeWait').value) * 1000;
       const timer = element('div','timer');
-      if (mode === 'dictate') {
-        content.replaceChildren(element('h1','empty','请书写'),timer);
+      if (mode !== 'read') {
+        content.replaceChildren(element('h1','empty', mode === 'recall' ? '听中文，写英文' : '听英文，写英文'), timer);
       }
       let prior = -1;
       const waited = await waitFor(length,run,left => {
         const seconds = Math.ceil(left / 1000);
         if (seconds !== prior) {
           prior = seconds;
-          if (mode === 'dictate') {
+          if (mode !== 'read') {
             timer.textContent = seconds + ' 秒';
             phase.textContent = '书写时间';
           } else phase.textContent = '轮到全班跟读 · ' + seconds + ' 秒';
@@ -5602,7 +5714,7 @@ async function start(advance = true) {
 function move(by) {
   const wasPlaying = playing;
   stop();
-  if (mode === 'recall' || mode === 'answers') page = Math.max(0,Math.min(Math.ceil(rows.length / pageSize) - 1,page + by));
+  if (mode === 'enAnswers' || mode === 'zhAnswers') page = Math.max(0,Math.min(Math.ceil(rows.length / pageSize) - 1,page + by));
   else index = Math.max(0, Math.min(rows.length - 1,index + by));
   completed = suspended = false;
   render();
@@ -5646,17 +5758,19 @@ renderVolume(savedPractice?.number);
 const legacyExample = Object.values(legacyPresets).some(preset => preset.text === savedText);
 const upgradeSample = savedPractice && !persisted.practiceFormat;
 source.value = savedText && !legacyExample && !upgradeSample ? savedText : selectedPracticeText();
-for (const key of options.filter(key => key !== 'voice')) {
+for (const key of options.filter(key => key !== 'voice' && key !== 'zhVoice')) {
   const control = byId(key);
   if ([...control.options].some(option => option.value === persisted?.settings?.[key])) control.value = persisted.settings[key];
 }
 savedVoice = persisted?.settings?.voice || '';
+savedZhVoice = persisted?.settings?.zhVoice || '';
 populateVoices();
 synth?.addEventListener('voiceschanged',populateVoices);
 apply(false);
 appliedSource = source.value;
 for (const type of options) byId(type).addEventListener('change', () => {
   if (type === 'voice') savedVoice = byId('voice').value;
+  if (type === 'zhVoice') savedZhVoice = byId('zhVoice').value;
   if (source.value === appliedSource) persist();
 });
 source.addEventListener('input', () => notify(source.value === appliedSource ? '' : '词表已修改，点击应用生效。'));
@@ -5672,10 +5786,22 @@ byId('loadBookBasics').addEventListener('click', () => {
   applySource();
 });
 byId('apply').addEventListener('click',applySource);
-byId('dictationKind').addEventListener('change', () => changeMode(byId('dictationKind').value));
+byId('pickEnAll').addEventListener('click', () => setPick('en','all'));
+byId('pickEnWords').addEventListener('click', () => setPick('en','words'));
+byId('pickEnNone').addEventListener('click', () => setPick('en','none'));
+byId('pickZhAll').addEventListener('click', () => setPick('zh','all'));
+byId('pickZhWords').addEventListener('click', () => setPick('zh','words'));
+byId('pickZhNone').addEventListener('click', () => setPick('zh','none'));
 modes.forEach(button => button.addEventListener('click', () => {
   if (source.value === appliedSource || applySource()) changeMode(button.dataset.mode);
 }));
+byId('wordToggle').addEventListener('click', () => {
+  const on = !document.body.classList.contains('show-words');
+  document.body.classList.toggle('show-words', on);
+  const toggle = byId('wordToggle');
+  toggle.textContent = on ? '收起词表' : '显示词表';
+  toggle.setAttribute('aria-pressed', String(on));
+});
 byId('project').addEventListener('click',() => project(true));
 byId('exit').addEventListener('click',() => project(false));
 document.addEventListener('fullscreenchange',() => {
@@ -5693,7 +5819,17 @@ byId('testVoice').addEventListener('click',async () => {
   render();
   const run = session;
   try {
-    if (await speak('Good morning. Let us practise English.',run,englishVoice())) notify('英语语音播放完成。');
+    if (await speak('Good morning. Please listen and repeat.',run,englishVoice())) notify('英语语音播放完成。');
+  } catch (error) {
+    if (run === session) { synth?.cancel(); notify(error.message,true); }
+  }
+});
+byId('testZhVoice').addEventListener('click',async () => {
+  stop();
+  render();
+  const run = session;
+  try {
+    if (await speak('同学们，请准备听写。',run,chineseVoice())) notify('中文语音播放完成。');
   } catch (error) {
     if (run === session) { synth?.cancel(); notify(error.message,true); }
   }
@@ -5709,7 +5845,7 @@ byId('download').addEventListener('click',() => {
 document.addEventListener('keydown',event => {
   if (event.key === 'Escape' && projectMode && !document.fullscreenElement) { project(false); return; }
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest('input,textarea,select,button,a,[contenteditable]')) return;
-  if (event.code === 'Space' && (mode === 'read' || mode === 'dictate')) { event.preventDefault(); togglePlay(); }
+  if (event.code === 'Space' && (mode === 'read' || mode === 'dictate' || mode === 'recall')) { event.preventDefault(); togglePlay(); }
   if (event.key === 'ArrowLeft' && !byId('prev').disabled) { event.preventDefault(); move(-1); }
   if (event.key === 'ArrowRight' && !byId('next').disabled) { event.preventDefault(); move(1); }
 });
